@@ -610,7 +610,7 @@ export class TreeRenderer<T, TFilterData, TRef, TTemplateData> implements IListR
 		});
 
 		this.activeIndentNodes = set;
-		this.activeIndentNodeIds = new Set<string>();
+		this.activeIndentNodeIds = new Set();
 
 		if (this.identityProvider) {
 			for (const node of set) {
