@@ -16,9 +16,9 @@ APP=$(dirname "$ROOT")/VSCode-haiku-x64
 
 cd "$ROOT"
 if [[ ${SKIP_COMPILE:-0} == 1 ]]; then
-	npm run gulp vscode-haiku-x64-min-ci
+	pnpm run gulp vscode-haiku-x64-min-ci
 else
-	npm run gulp vscode-haiku-x64-min
+	pnpm run gulp vscode-haiku-x64-min
 fi
 
 rm -rf "$STAGE"
@@ -32,9 +32,8 @@ node build/haiku/keymapping.ts "$STAGE/app/node_modules/native-keymap/build/Rele
 node build/haiku/product.ts "$STAGE/app/product.json"
 
 # The native modules, built on Haiku by native.sh, and what building them needs.
-NATIVE=(@vscode/sqlite3 @vscode/spdlog @vscode/native-watchdog node-pty @parcel/watcher
-	node-addon-api bindings file-uri-to-path nan tar @isaacs/fs-minipass minipass chownr minizlib)
-tar -C node_modules --exclude='*/prebuilds' --exclude='*/build' -cf - "${NATIVE[@]}" | tar -C "$STAGE/native/node_modules" -xf -
+node build/haiku/nativeSources.ts "$STAGE/native/node_modules" \
+	@vscode/sqlite3 @vscode/spdlog @vscode/native-watchdog node-pty @parcel/watcher > /dev/null
 cp -a build/haiku/patches "$STAGE/native/"
 cp build/haiku/native.sh build/haiku/package.sh build/haiku/files/* "$STAGE/"
 cp LICENSE.txt "$STAGE/LICENSE"

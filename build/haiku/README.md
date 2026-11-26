@@ -14,12 +14,12 @@ This branch builds Code - OSS as an air/OS app. Chromium does not run on Haiku, 
   - shortcut labels name the keys pressed: the engine gives pages Haiku's Command key (Alt) as Control and its Control key as Alt, so Alt+Shift+P opens the command palette;
   - Haiku's single user (uid 0) is not a superuser, and buttons have no mnemonics.
 - **No ASAR:** dependencies are plain `node_modules`; `node_modules.asar` and `node_modules.asar.unpacked` are links to it, for the places that name them.
-- **Native modules** are built on Haiku (`native.sh`): `@vscode/sqlite3`, `@vscode/spdlog`, `@vscode/native-watchdog`, `node-pty` (with `patches/node-pty.patch`: libbsd's pty functions) and `@parcel/watcher` (with `patches/parcel-watcher.patch`: a backend on Haiku's node monitor). `native-keymap` is a JavaScript stand-in with the US layout (`keymapping.ts`). Search uses Haiku's `ripgrep`.
+- **Native modules** are built on Haiku (`native.sh`; `build.sh` stages their sources with `nativeSources.ts`): `@vscode/sqlite3`, `@vscode/spdlog`, `@vscode/native-watchdog`, `node-pty` (with `patches/node-pty.patch`: libbsd's pty functions) and `@parcel/watcher` (with `patches/parcel-watcher.patch`: a backend on Haiku's node monitor). `native-keymap` is a JavaScript stand-in with the US layout (`keymapping.ts`). Search uses Haiku's `ripgrep`.
 - **Extensions** come from [Open VSX](https://open-vsx.org) (`product.ts`). Extensions with native code for Linux do not load.
 
 ## Building
 
-On Linux, with the Node.js version in `.nvmrc` and the dependencies installed (`npm ci`):
+On Linux, with the Node.js version in `.nvmrc` and the dependencies installed with the pnpm that `package.json` pins (`pnpm install --frozen-lockfile --ignore-scripts`, then `node build/npm/postinstall.ts` with `pnpm_config_ignore_scripts=true`: the package's native modules are built for Haiku, not Linux):
 
 ```sh
 build/haiku/build.sh [stage]        # gulp vscode-haiku-x64-min, then the stage (default ../VSCode-haiku-stage)

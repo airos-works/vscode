@@ -67,7 +67,7 @@ done
 echo "== App"
 VERSION=$(cat "$STAGE/VERSION")
 # raise it for a new package of the same version
-REVISION=4
+REVISION=1
 NAME="Code - OSS"
 PKG=$WORK/package
 APP=$PKG/apps/CodeOSS
